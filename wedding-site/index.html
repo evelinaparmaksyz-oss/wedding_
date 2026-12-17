@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Иван &amp; Эвелина · 22 мая 2027</title>
+<meta name="description" content="Приглашение на свадьбу Ивана и Эвелины — 22 мая 2027, Краснодар">
+<meta property="og:title" content="Иван &amp; Эвелина · 22 мая 2027">
+<meta property="og:description" content="Приглашение на нашу свадьбу. Откройте конверт ✉">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Playfair+Display:ital@0;1&family=Manrope:wght@400;500;600&family=Great+Vibes&family=Marck+Script&display=swap">
+<style>
+/* VOICE: тихое, нежное письмо из старого поместья.
+   IDEA: конверт, зашнурованный шёлковой лентой, внутри — плёнка вашей истории.
+   PICTURE: фото пары во весь экран, растворяющееся в молочной бумаге.
+   COLOUR and TYPE: ivory-бумага, шоколадные чернила; Cormorant, Playfair для цифр, Great Vibes для имён.
+   LAYOUT: одна колонка письма, полноэкранные кадры-плёнки, шнуровка между главами. */
+:root{color-scheme:light;--iv:#F8F3EB;--cr:#E9DDCE;--la:#C5AD96;--co:#80604A;--ch:#493225;--paper:#FFFDF8;
+--serif:'Cormorant Garamond',Georgia,'Times New Roman',serif;--num:'Playfair Display',Georgia,serif;--ui:Manrope,system-ui,sans-serif;--script:'Great Vibes','Marck Script',cursive;--ease:cubic-bezier(.22,.61,.36,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--iv);color:var(--ch);font:400 20px/1.6 var(--serif);overflow-x:clip;-webkit-font-smoothing:antialiased}
+html.locked,html.locked body{overflow:hidden}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--co);outline-offset:3px}
+.cap{font:500 11px/1.4 var(--ui);letter-spacing:.32em;text-transform:uppercase;color:var(--co)}
+.script{font-family:var(--script);font-weight:400}
+.num{font-family:var(--num);font-style:italic;font-weight:400}
+.band{padding:clamp(72px,10vw,128px) max(6vw,24px)}
+.wrap{max-width:640px;margin:0 auto}
+.center{text-align:center}
+h2{font-weight:300;font-size:clamp(40px,8vw,60px);line-height:1.05;margin:0 0 20px;text-wrap:balance}
+.lace{display:block;margin:0 auto;width:180px;height:22px;color:var(--co)}
+.divd{width:72px;height:1px;margin:0 auto;background:var(--la)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 30px;border-radius:26px;border:1px solid var(--ch);background:transparent;color:var(--ch);font:500 12px/1 var(--ui);letter-spacing:.24em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .3s,color .3s}
+.btn:hover{background:var(--ch);color:var(--iv)}
+.btn.fill{background:var(--ch);color:var(--iv)}.btn.fill:hover{background:var(--co);border-color:var(--co)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.dev{opacity:0;filter:blur(8px) brightness(1.25);transition:opacity 1.2s var(--ease),filter 1.4s var(--ease)}
+.dev.in{opacity:1;filter:none}
+/* ENVELOPE */
+#env{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;padding:24px;background:radial-gradient(120% 80% at 50% 30%,var(--paper),var(--iv) 55%,var(--cr));transition:opacity .9s var(--ease),visibility .9s}
+#env.done{opacity:0;visibility:hidden}
+#env>.cap,.env-to,.env-hint,.env-skip{transition:opacity .6s}
+#env.opening>.cap,#env.opening .env-to,#env.opening .env-hint,#env.opening .env-skip{opacity:0}
+.env-to{margin:0;font-size:clamp(26px,6vw,34px);font-style:italic;font-weight:300;text-align:center}
+.envelope{position:relative;width:min(84vw,360px);aspect-ratio:3/2;border:0;padding:0;background:none;cursor:pointer;perspective:900px;-webkit-tap-highlight-color:transparent}
+.e-back,.e-front,.e-flap,.e-letter{position:absolute;left:0;right:0}
+.e-back{inset:0;background:#EFE4D4;box-shadow:0 22px 40px -26px rgba(73,50,37,.55)}
+.e-letter{left:6%;right:6%;top:8%;bottom:6%;background:var(--paper);border:1px solid var(--cr);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:9%;gap:4px;transition:transform 1.1s var(--ease);z-index:1}
+.e-letter .script{font-size:clamp(30px,8vw,40px);line-height:1}
+.e-front{inset:0;z-index:2;background:linear-gradient(160deg,#F6EDE0,#EADFCF);clip-path:polygon(0 0,50% 58%,100% 0,100% 100%,0 100%)}
+.e-flap{top:0;height:62%;z-index:3;background:linear-gradient(180deg,#F3E9DB,#E6D8C5);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:50% 0;transition:transform .9s var(--ease)}
+.e-lace{position:absolute;left:50%;top:22%;width:96px;height:120px;margin-left:-48px;z-index:4;overflow:visible}
+.e-lace .str{fill:none;stroke:var(--ch);stroke-width:3;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:0;transition:stroke-dashoffset 1.2s var(--ease)}
+.e-lace .bow{transform-origin:48px 86px;transition:transform .7s var(--ease),opacity .6s}
+.e-lace .eye{fill:var(--paper);stroke:var(--co);stroke-width:1.2;transition:opacity .6s .6s}
+.e-ribbon{position:absolute;left:0;right:0;top:calc(62% - 9px);height:18px;z-index:4;background:linear-gradient(180deg,#5c4030 0%,#493225 35%,#3b281d 65%,#523828 100%);box-shadow:0 2px 6px -2px rgba(38,27,21,.5);transform-origin:50% 50%;transition:transform .9s var(--ease),opacity .9s}
+.e-ribbon::after{content:"";position:absolute;left:0;right:0;top:4px;height:1px;background:rgba(248,243,235,.18)}
+.e-seal{position:absolute;left:50%;top:44%;z-index:5;width:80px;margin-left:-40px;text-align:center;font:italic 400 22px/1 var(--num);color:var(--co);letter-spacing:.04em;transition:opacity .6s}
+.untie .e-seal{opacity:0}
+.untie .e-ribbon{transform:scaleX(0);opacity:0;transition-delay:.25s}
+.untie .e-lace .str{stroke-dashoffset:1}
+.untie .e-lace .bow{transform:scale(.2) translateY(40px);opacity:0}
+.untie .e-lace .eye{opacity:0}
+.open .e-flap{transform:rotateX(180deg);z-index:0}
+.rise .e-letter{transform:translateY(-58%)}
+.env-hint{margin:0;font-style:italic;color:var(--co);font-size:19px;animation:breathe 2.8s ease-in-out infinite}
+.env-skip{border:0;background:none;min-height:44px;padding:0 16px;cursor:pointer}
+@keyframes breathe{50%{opacity:.45}}
+/* HERO */
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;justify-content:center;overflow:hidden;background:var(--iv)}
+.hero picture,.hero .shade{position:absolute;inset:0}
+.hero img{width:100%;height:78%;object-fit:cover;object-position:center 26%;will-change:transform}
+.hero .shade{background:linear-gradient(180deg,rgba(73,50,37,.5),rgba(73,50,37,0) 18%,rgba(248,243,235,0) 40%,var(--iv) 70%)}
+.hero-top{position:absolute;top:28px;left:24px;right:24px;display:flex;justify-content:space-between;color:var(--iv)}
+.hero-top .cap{color:var(--iv)}
+.hero-txt{position:relative;text-align:center;padding:0 24px 28px;width:100%;max-width:560px}
+.hero-txt .script{font-size:34px;color:var(--ch);margin:0;text-shadow:0 0 14px rgba(248,243,235,.95),0 0 4px rgba(248,243,235,.9)}
+.name{margin:0;font-weight:300;font-size:clamp(44px,13vw,76px);line-height:1;letter-spacing:.14em;text-transform:uppercase;padding-left:.14em}
+.amp{margin:4px 0;font:italic 28px/1 var(--num);color:var(--co)}
+.dline{display:flex;align-items:center;gap:14px;margin:24px 0 8px}.dline i{flex:1;height:1px;background:var(--la)}
+.dline span{font:italic 24px/1 var(--num);white-space:nowrap}
+.down{width:44px;height:44px;margin:10px auto 0;display:flex;align-items:center;justify-content:center;border:0;background:none;cursor:pointer}
+#music{position:fixed;top:16px;right:16px;z-index:40;width:44px;height:44px;border-radius:50%;border:1px solid var(--la);background:rgba(248,243,235,.86);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;cursor:pointer}
+#music.on svg .bar{animation:eq 1.1s ease-in-out infinite}#music svg .bar:nth-child(2){animation-delay:.3s}#music svg .bar:nth-child(3){animation-delay:.6s}
+@keyframes eq{50%{transform:scaleY(.4)}}
+/* LOVE STORY */
+.ls-cover{position:relative;height:min(92svh,920px);overflow:hidden}
+.ls-cover picture{display:block;height:100%}.ls-cover img{width:100%;height:100%;object-fit:cover;object-position:center 70%}
+.ls-cover::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(38,27,21,.55),rgba(38,27,21,0) 34%,rgba(248,243,235,0) 88%,var(--iv))}
+.ls-title{position:absolute;z-index:1;top:12%;left:0;right:0;text-align:center;color:var(--iv)}
+.ls-title .script{font-size:clamp(56px,15vw,96px);line-height:1;margin:0}
+.ls-title .cap{color:var(--iv)}
+.chs{margin-top:56px;display:grid;gap:clamp(64px,12vw,120px)}
+.ch{display:grid;gap:22px;align-items:center}
+.ch figure{margin:0;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));gap:10px;width:86%}
+.ch:nth-child(even) figure{justify-self:end}
+.ch figure button{border:0;padding:0;background:var(--cr);cursor:zoom-in;aspect-ratio:4/5;overflow:hidden}
+.ch figure button:nth-child(2){margin-top:44px}
+.ch img{width:100%;height:100%;object-fit:cover;object-position:center 22%;transition:transform 1.2s var(--ease)}
+.ch figure button:hover img{transform:scale(1.03)}
+.ch.frame figure button{outline:1px solid var(--la);outline-offset:9px;margin:10px}
+.ch-t{max-width:30ch}
+.ch:nth-child(even) .ch-t{justify-self:end;text-align:right}
+.ch-t .num{display:block;font-size:26px;color:var(--co)}
+.ch-t h3{margin:6px 0 8px;font-weight:400;font-size:clamp(28px,7vw,36px);line-height:1.15;text-wrap:balance}
+.ch-t p{margin:0;font-size:19px;line-height:1.5}
+#lb{position:fixed;inset:0;z-index:60;background:rgba(38,27,21,.94);display:none;align-items:center;justify-content:center}
+#lb.show{display:flex}
+#lb img{max-width:94vw;max-height:84svh;object-fit:contain}
+#lb button{position:absolute;width:48px;height:48px;border-radius:50%;border:1px solid rgba(248,243,235,.4);background:rgba(38,27,21,.4);color:var(--iv);cursor:pointer;display:flex;align-items:center;justify-content:center}
+#lbX{top:16px;right:16px}#lbP{left:12px;top:50%;margin-top:-24px}#lbN{right:12px;top:50%;margin-top:-24px}
+#lbC{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--la)}
+/* INVITE */
+.greet{font-style:italic;font-weight:300;font-size:clamp(30px,7vw,40px);line-height:1.2;margin:0 0 24px;text-wrap:balance}
+.sign{font-size:44px;line-height:1;margin-top:28px}
+/* COUNTDOWN */
+.cd-band{background:var(--cr)}
+.cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:28px auto 32px;max-width:520px}
+.cd b{display:block;font:italic 400 clamp(40px,11vw,64px)/1 var(--num)}
+.cd span{font:500 10px/1.4 var(--ui);letter-spacing:.24em;text-transform:uppercase;color:var(--ch)}
+/* DAY */
+.day{list-style:none;margin:40px 0 0;padding:0}
+.day li{display:grid;grid-template-columns:96px minmax(0,1fr);gap:18px;padding:22px 0;border-top:1px solid var(--la)}
+.day li:last-child{border-bottom:1px solid var(--la)}
+.day .t{font:italic 30px/1.1 var(--num)}
+.day h3{margin:0;font-weight:500;font-size:24px;line-height:1.2}
+.day p{margin:4px 0 0;color:var(--co);font-size:18px;line-height:1.4}
+/* PLACES */
+.places{display:grid;gap:20px;margin-top:40px}
+.place{background:var(--paper);border:1px solid var(--cr);padding:32px 24px 14px;text-align:center;-webkit-mask:radial-gradient(circle at 12px 0,transparent 10px,#000 10.5px) -12px 0/24px 100%;mask:radial-gradient(circle at 12px 0,transparent 10px,#000 10.5px) -12px 0/24px 100%}
+.place h3{margin:6px 0 6px;font-weight:400;font-size:32px}
+.place p{margin:0 0 20px;font-size:19px}
+.place .btns .btn{padding:0 20px;flex:1 1 150px}
+.copied{font:500 12px/1.3 var(--ui);color:var(--co);margin:4px 0 0}
+/* DRESS */
+.sw{display:flex;justify-content:center;gap:12px;margin:32px 0}
+.sw i{width:52px;height:52px;border-radius:50%;border:1px solid var(--la)}
+/* RSVP */
+.form{display:grid;gap:26px;margin-top:36px;text-align:left}
+.f label,.f legend{display:block;font:500 11px/1.4 var(--ui);letter-spacing:.24em;text-transform:uppercase;margin-bottom:10px;padding:0}
+.f fieldset{border:0;margin:0;padding:0}
+.f input[type=text],.f textarea,.f select{width:100%;font:400 16px/1.4 var(--ui);color:var(--ch);background:transparent;border:0;border-bottom:1px solid var(--co);padding:10px 0;border-radius:0}
+.f textarea{resize:vertical;min-height:72px}
+.f select{appearance:none;background:linear-gradient(45deg,transparent 50%,var(--co) 50%) right 6px center/7px 7px no-repeat,linear-gradient(-45deg,transparent 50%,var(--co) 50%) right 0 center/7px 7px no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{margin:0;letter-spacing:.02em;text-transform:none;font:400 15px/1 var(--ui);position:relative}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border:1px solid var(--co);border-radius:22px;cursor:pointer;transition:background .25s,color .25s}
+.chips input:checked+span{background:var(--ch);color:var(--iv);border-color:var(--ch)}
+.chips input:focus-visible+span{outline:2px solid var(--co);outline-offset:3px}
+.err{color:#8A2E1F;font:500 13px/1.4 var(--ui);min-height:18px;margin:6px 0 0}
+.hide{display:none!important}
+.done-card{background:var(--paper);border:1px solid var(--cr);padding:32px 24px;text-align:center}
+.done-card pre{white-space:pre-wrap;text-align:left;font:400 14px/1.5 var(--ui);background:var(--iv);padding:16px;margin:20px 0;overflow-wrap:anywhere}
+.cts{display:grid;gap:16px;margin-top:32px}
+.ct{background:var(--paper);border:1px solid var(--cr);padding:22px 20px}
+.ct h3{margin:0;font-weight:400;font-size:30px}
+.ct .ph{display:block;margin:4px 0 14px;font:italic 22px/1.3 var(--num);color:var(--ch);text-decoration:none;white-space:nowrap}
+.ct .lk{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.ct .lk a{min-height:44px;padding:0 18px;flex:1 1 90px}
+@media(min-width:700px){.cts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* FINAL */
+.final .arch{width:min(72vw,320px);aspect-ratio:4/5;margin:0 auto 36px;border:1px solid var(--la);padding:9px;background:var(--paper)}
+.final .arch img{width:100%;height:100%;object-fit:cover;object-position:center 30%}
+.mono{width:64px;height:64px;border-radius:50%;border:1px solid var(--la);display:flex;align-items:center;justify-content:center;margin:40px auto 12px;font:italic 22px/1 var(--num)}
+footer{padding:0 24px 48px;text-align:center}
+@media(min-width:900px){
+ body{font-size:21px}
+ .hero{justify-content:flex-start;align-items:center}
+ .hero picture{left:auto;width:58%}.hero img{height:100%;object-position:center 30%}
+ .hero .shade{background:linear-gradient(90deg,var(--iv) 42%,rgba(248,243,235,0) 62%),linear-gradient(180deg,rgba(73,50,37,.45),rgba(73,50,37,0) 20%)}
+ .hero-top{color:var(--co)}.hero-top .cap:first-child{color:var(--co)}
+ .hero-txt{margin-left:7vw;padding:0}
+ .chs{max-width:1000px;margin-left:auto;margin-right:auto}
+ .ch{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:56px}.ch figure{width:100%}
+ .ch:nth-child(even) figure{order:2}.ch:nth-child(even) .ch-t{justify-self:start;text-align:left}
+ .ls-wide{max-width:1100px;margin:0 auto}
+ .places{grid-template-columns:repeat(auto-fit,minmax(0,1fr))}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .rv,.dev{opacity:1;transform:none;filter:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="lace" viewBox="0 0 180 22"><line x1="0" y1="11" x2="62" y2="11" stroke="#C5AD96"/><line x1="118" y1="11" x2="180" y2="11" stroke="#C5AD96"/><path d="M70 3 L90 19 M90 3 L70 19 M90 3 L110 19 M110 3 L90 19" fill="none" stroke="currentColor" stroke-width="1.2"/><g fill="#F8F3EB" stroke="currentColor"><circle cx="70" cy="3" r="2.2"/><circle cx="90" cy="3" r="2.2"/><circle cx="110" cy="3" r="2.2"/><circle cx="70" cy="19" r="2.2"/><circle cx="90" cy="19" r="2.2"/><circle cx="110" cy="19" r="2.2"/></g></symbol></svg>
+
+<button id="music" type="button" aria-label="Включить музыку" aria-pressed="false"><svg width="20" height="18" viewBox="0 0 20 18" aria-hidden="true" fill="#493225"><rect class="bar" x="2" y="4" width="3" height="12" style="transform-origin:center bottom"/><rect class="bar" x="8.5" y="1" width="3" height="15" style="transform-origin:center bottom"/><rect class="bar" x="15" y="6" width="3" height="10" style="transform-origin:center bottom"/></svg></button>
+<audio id="aud" preload="none" loop></audio>
+
+<main>
+<section class="hero" id="top">
+ <picture><img id="heroImg" src="img/hero.jpg" alt="Иван целует Эвелину в лоб среди листвы"></picture>
+ <div class="shade"></div>
+ <div class="hero-txt">
+  <h1 class="name" id="hGroom">Иван</h1>
+  <p class="amp">&amp;</p>
+  <p class="name" id="hBride">Эвелина</p>
+  <div class="dline"><i></i><span id="hDate">22 мая 2027</span><i></i></div>
+  <p class="cap" id="hCity">Краснодар</p>
+  <p class="script" style="margin-top:14px">мы женимся</p>
+  <button class="down" type="button" data-go="story" aria-label="Листать к нашей истории"><svg width="12" height="24" viewBox="0 0 12 24" aria-hidden="true"><line x1="6" y1="0" x2="6" y2="22" stroke="#80604A"/><path d="M1 17 L6 22 L11 17" fill="none" stroke="#80604A"/></svg></button>
+ </div>
+</section>
+
+<section id="story" aria-labelledby="lsT">
+ <div class="ls-cover"><picture><source media="(min-width:900px)" srcset="img/path.jpg"><img class="dev" src="img/pines.jpg" alt="Иван несёт Эвелину на руках под высокими соснами" loading="lazy"></picture>
+  <div class="ls-title"><p class="script" id="lsT">Наша история</p><p class="cap">глава первая</p></div></div>
+ <div class="band" style="padding-top:24px">
+  <div class="wrap">
+   <p class="rv center" id="storyText" style="font-size:24px;font-style:italic;line-height:1.5;margin:0;color:var(--co)"></p>
+   <div class="video hide" id="videoBox"><video id="video" controls preload="none" playsinline></video></div>
+  </div>
+  <div class="chs" id="chapters"></div>
+ </div>
+</section>
+<div class="divd" aria-hidden="true"></div>
+
+<section class="band center" id="invitation">
+ <div class="wrap">
+  <p class="greet rv" id="greet">Дорогие гости</p>
+  <p class="rv" id="invText"></p>
+  <p class="script sign rv" id="sign">Иван и Эвелина</p>
+ </div>
+</section>
+
+<section class="band center cd-band" id="countdown" aria-labelledby="cdT">
+ <div class="wrap">
+  <p class="cap" id="cdT">До нашего дня</p>
+  <div class="cd" id="cd" role="timer" aria-live="off">
+   <div><b id="cdD">—</b><span>дней</span></div><div><b id="cdH">—</b><span>часов</span></div><div><b id="cdM">—</b><span>минут</span></div><div><b id="cdS">—</b><span>секунд</span></div>
+  </div>
+  <a class="btn" id="calLink" href="#" target="_blank" rel="noopener">Добавить в календарь</a>
+ </div>
+</section>
+
+<section class="band" id="day" aria-labelledby="dayT">
+ <div class="wrap">
+  <h2 class="center rv" id="dayT">Программа дня</h2>
+  <p class="center cap" id="dayDate">суббота · 22 мая 2027</p>
+  <ol class="day" id="dayList"></ol>
+ </div>
+</section>
+<div class="divd" aria-hidden="true"></div>
+
+<section class="band center" id="where" aria-labelledby="whereT">
+ <div class="wrap">
+  <h2 class="rv" id="whereT">Где нас найти</h2>
+  <div class="places" id="places"></div>
+ </div>
+</section>
+
+<section class="band center cd-band" id="dress" aria-labelledby="dressT">
+ <div class="wrap">
+  <h2 class="rv" id="dressT">Дресс-код</h2>
+  <div class="sw" id="sw"></div>
+  <p class="rv" id="dressText"></p>
+  <p class="rv" id="dressAvoid" style="font-style:italic;color:var(--co)"></p>
+ </div>
+</section>
+
+<section class="band center" id="photo" aria-labelledby="photoT">
+ <div class="wrap">
+  <h2 class="rv" id="photoT">Небольшая просьба</h2>
+  <p class="rv" id="photoText"></p>
+  <button class="btn rv" type="button" data-go="contacts">Куда отправить</button>
+ </div>
+</section>
+
+<section class="band center" id="rsvp" aria-labelledby="rsvpT">
+ <div class="wrap">
+  <h2 class="rv" id="rsvpT" data-one="Ты с нами?">Вы с нами?</h2>
+  <p class="rv"><span data-one="Пожалуйста, ответь">Пожалуйста, ответьте</span> <span id="deadline">до 22 марта 2027</span> — так мы всё подготовим с любовью.</p>
+  <form class="form f" id="form" novalidate>
+   <div><label for="fName">Имя и фамилия</label><input type="text" id="fName" autocomplete="name" required><p class="err" id="eName"></p></div>
+   <fieldset><legend data-one="Ты придёшь?">Вы придёте?</legend><div class="chips">
+    <label><input type="radio" name="att" value="yes"><span>С радостью приду</span></label>
+    <label><input type="radio" name="att" value="no"><span>Не смогу, но буду скучать</span></label></div><p class="err" id="eAtt"></p></fieldset>
+   <div><label for="fMsg">Пожелание или комментарий</label><textarea id="fMsg" rows="3"></textarea></div>
+   <a class="btn fill" id="send" href="#" target="_blank" rel="noopener" style="justify-self:center">Отправить ответ</a>
+  </form>
+  <div class="done-card hide" id="done" tabindex="-1">
+   <p class="script" style="font-size:44px;line-height:1;margin:0">Спасибо!</p>
+   <p style="margin:12px 0 0"><span data-one="Твой ответ отправлен — мы его получили. Если откроется страница Google «Ответ записан», её можно просто закрыть.">Ваш ответ отправлен — мы его получили. Если откроется страница Google «Ответ записан», её можно просто закрыть.</span></p>
+   <button class="env-skip cap" id="edit" type="button" style="margin-top:12px">Изменить ответ</button>
+  </div>
+ </div>
+</section>
+
+<section class="band center" id="contacts" aria-labelledby="ctT" style="padding-top:0">
+ <div class="wrap">
+  <div class="divd" aria-hidden="true" style="margin-bottom:clamp(56px,9vw,96px)"></div>
+  <h2 class="rv" id="ctT" style="font-size:clamp(34px,7vw,48px)">Остались вопросы?</h2>
+  <p class="rv" style="margin:0" data-one="Пиши или звони — мы всегда на связи.">Пишите или звоните — мы всегда на связи.</p>
+  <div class="cts" id="cts"></div>
+ </div>
+</section>
+
+<section class="band center final" id="final">
+ <div class="arch"><img class="dev" src="img/nose.jpg" alt="Иван и Эвелина нос к носу" loading="lazy"></div>
+ <p class="script rv" style="font-size:clamp(44px,11vw,64px);line-height:1;margin:0">До встречи</p>
+ <p class="num rv" id="finDate" style="font-size:28px;margin:10px 0 0">22 · 05 · 2027</p>
+ <p class="rv" style="margin:18px auto 0;max-width:30ch;font-style:italic;color:var(--co)">Будет красиво, вкусно и очень весело — всё как мы любим.</p>
+ <div class="mono" id="mono">И&amp;Э</div>
+</section>
+</main>
+<footer><p class="cap">Сделано с любовью · Иван &amp; Эвелина</p></footer>
+
+<div id="lb" role="dialog" aria-modal="true" aria-label="Фото истории">
+ <img id="lbI" alt="">
+ <button id="lbX" type="button" aria-label="Закрыть"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="currentColor" stroke-width="1.5"/></svg></button>
+ <button id="lbP" type="button" aria-label="Предыдущее фото"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M10 2L2 10l8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+ <button id="lbN" type="button" aria-label="Следующее фото"><svg width="12" height="20" viewBox="0 0 12 20" aria-hidden="true"><path d="M2 2l8 8-8 8" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>
+ <p class="cap" id="lbC"></p>
+</div>
+
+<script src="config.js"></script>
+<script>
+{
+const W = window.WEDDING || {};
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const store = { get(k){try{return localStorage.getItem(k)}catch(e){return null}}, set(k,v){try{localStorage.setItem(k,v)}catch(e){}} };
+
+/* --- гость --- */
+let code = '';
+try { code = (new URLSearchParams(location.search).get('g') || location.hash.slice(1)).toLowerCase(); } catch(e) {}
+const guest = (W.guests || {})[code] || null;
+const tier = guest ? guest.tier : (W.defaultTier || 'party');
+const greeting = guest ? guest.to : (W.defaultGreeting || 'Дорогие гости');
+const one = !!guest && (guest.seats || 2) === 1 && !guest.formal;
+if (one) document.querySelectorAll('[data-one]').forEach(el => el.textContent = el.dataset.one);
+
+/* --- тексты --- */
+const names = `${W.groom} & ${W.bride}`;
+$('hGroom').textContent = W.groom; $('hBride').textContent = W.bride;
+$('hDate').textContent = W.dateText; $('hCity').textContent = W.city;
+const [y,m,d] = W.dateISO.split('-');
+$('finDate').textContent = `${d} · ${m} · ${y}`;
+$('dayDate').textContent = `${W.weekday} · ${W.dateText}`;
+$('mono').textContent = `${W.monogram[0]}&${W.monogram[1]}`;
+$('greet').textContent = greeting + '!';
+$('invText').textContent = one && W.invitationOne ? W.invitationOne : W.invitation;
+$('sign').textContent = `${W.groom} и ${W.bride}`;
+$('storyText').textContent = W.story.text;
+const pics = [];
+$('chapters').innerHTML = W.story.moments.map((x,k) => { const ph = x.photos || (x.photo ? [x.photo] : []);
+  const fig = ph.length ? `<figure class="dev" style="--n:${ph.length}">${ph.map(src => { pics.push(src); const i = pics.length-1; return `<button type="button" data-i="${i}" aria-label="Открыть фото: ${esc(x.title)}"><img src="${esc(src)}" alt="" loading="lazy"></button>`; }).join('')}</figure>` : '';
+  return `<article class="ch${x.photos && x.photos.length===1 && /hands/.test(x.photos[0]) ? ' frame' : ''}">${fig}<div class="ch-t rv"><span class="num">${esc(x.date)}</span><h3>${esc(x.title)}</h3>${x.text?`<p>${esc(x.text)}</p>`:''}</div></article>`; }).join('');
+if (W.story.video) { $('video').src = W.story.video; $('videoBox').classList.remove('hide'); }
+$('dressText').textContent = one && W.dressCode.textOne ? W.dressCode.textOne : W.dressCode.text; $('dressAvoid').textContent = W.dressCode.avoid; $('dressAvoid').hidden = !W.dressCode.avoid;
+$('sw').innerHTML = W.dressCode.colors.map(c => `<i style="background:${esc(c)}"></i>`).join('');
+const P = W.photo || {};
+$('photoText').textContent = (guest ? ((guest.seats || 2) > 1 ? P.textMany : (one ? P.textOne : P.textFormal)) : P.text) || P.text || '';
+$('photo').hidden = !$('photoText').textContent;
+$('deadline').textContent = W.rsvp.deadline;
+$('cts').innerHTML = (W.contacts||[]).map(c => { const d = c.phone.replace(/\D/g,'');
+  return `<article class="ct rv"><h3>${esc(c.name)}</h3><a class="ph" href="tel:${esc(c.phone)}">${esc(c.show)}</a><div class="lk"><a class="btn" href="https://wa.me/${d}" target="_blank" rel="noopener">WhatsApp</a><a class="btn" href="https://t.me/+${d}" target="_blank" rel="noopener">Telegram</a></div></article>`; }).join('');
+if (!(W.contacts||[]).length) $('contacts').hidden = true;
+
+/* --- программа и места по уровню гостя --- */
+const items = W.schedule.filter(s => s.tiers.includes(tier));
+$('dayList').innerHTML = items.map(s => { const p = s.place && W.places[s.place];
+  return `<li class="rv"><span class="t">${esc(s.time)}</span><div><h3>${esc(s.title)}</h3>${p?`<p>${esc(p.name)} · ${esc(p.address)}</p>`:''}${s.note?`<p>${esc(s.note)}</p>`:''}</div></li>`; }).join('');
+const mapY = a => 'https://yandex.ru/maps/?text=' + encodeURIComponent(a);
+const map2 = a => 'https://2gis.ru/search/' + encodeURIComponent(a);
+const pl = Object.entries(W.places).filter(([,p]) => p.tiers.includes(tier));
+$('places').innerHTML = pl.map(([k,p]) => `<article class="place rv"><p class="cap">${esc((items.find(s=>s.place===k)||{}).time||'')}</p><h3>${esc(p.name)}</h3><p>${esc(p.address)}${p.note?`<br><span style="color:var(--co);font-size:17px">${esc(p.note)}</span>`:''}</p><div class="btns"><a class="btn fill" href="${mapY(p.address)}" target="_blank" rel="noopener">Яндекс Карты</a><a class="btn" href="${map2(p.address)}" target="_blank" rel="noopener">2ГИС</a></div><button class="env-skip cap" type="button" data-copy="${esc(p.address)}">Скопировать адрес</button><p class="copied" aria-live="polite"></p></article>`).join('');
+
+/* --- таймер --- */
+const start = new Date(`${W.dateISO}T${(items[0]||{time:'17:00'}).time}:00${W.timezone}`);
+const pad = n => String(n).padStart(2,'0');
+function tick(){ let s = Math.max(0, Math.floor((start - Date.now())/1000));
+  if (s === 0) { $('cdT').textContent = Date.now() - start < 864e5 ? 'Этот день настал' : 'Спасибо, что были с нами'; }
+  $('cdD').textContent = Math.floor(s/86400); $('cdH').textContent = pad(Math.floor(s%86400/3600)); $('cdM').textContent = pad(Math.floor(s%3600/60)); $('cdS').textContent = pad(s%60); }
+tick(); setInterval(tick, 1000);
+const z = dt => dt.toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
+const venue = W.places.venue;
+$('calLink').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Свадьба ' + names) + '&dates=' + z(start) + '/' + z(new Date(`${W.dateISO}T23:00:00${W.timezone}`)) + '&location=' + encodeURIComponent(venue.address) + '&details=' + encodeURIComponent(items.map(s=>s.time+' — '+s.title).join('\n'));
+
+const html = document.documentElement;
+if (W.music) $('music').style.display = 'flex';
+
+/* --- музыка (только по нажатию) --- */
+const aud = $('aud');
+$('music').addEventListener('click', async () => { const b = $('music');
+  if (!aud.src) aud.src = W.music;
+  try { if (aud.paused) { await aud.play(); b.classList.add('on'); b.setAttribute('aria-pressed','true'); b.setAttribute('aria-label','Выключить музыку'); }
+        else { aud.pause(); b.classList.remove('on'); b.setAttribute('aria-pressed','false'); b.setAttribute('aria-label','Включить музыку'); } } catch(e) {} });
+
+/* --- переходы, появление, параллакс --- */
+document.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) $(g.dataset.go).scrollIntoView({behavior: reduce?'auto':'smooth'});
+  const c = e.target.closest('[data-copy]'); if (c) { const out = c.nextElementSibling;
+    navigator.clipboard.writeText(c.dataset.copy).then(()=>out.textContent='Адрес скопирован', ()=>out.textContent=c.dataset.copy); } });
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), {rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('.rv,.dev').forEach(el => io.observe(el));
+const hi = $('heroImg');
+if (!reduce) { let raf = 0; addEventListener('scroll', () => { if (raf) return; raf = requestAnimationFrame(() => { raf = 0; const y = scrollY; if (y < innerHeight) hi.style.transform = `translateY(${y*0.08}px) scale(1.04)`; }); }, {passive:true}); }
+
+/* --- галерея --- */
+let cur = 0; const lb = $('lb'), lbI = $('lbI');
+function show(i){ cur = (i + pics.length) % pics.length; lbI.src = pics[cur]; $('lbC').textContent = `${cur+1} / ${pics.length}`; }
+let back = null;
+$('chapters').addEventListener('click', e => { const b = e.target.closest('button[data-i]'); if (!b) return; back = b; show(+b.dataset.i); lb.classList.add('show'); html.classList.add('locked'); $('lbX').focus(); });
+function closeLb(){ lb.classList.remove('show'); html.classList.remove('locked'); back && back.focus(); }
+$('lbX').onclick = closeLb; $('lbP').onclick = () => show(cur-1); $('lbN').onclick = () => show(cur+1);
+lb.addEventListener('click', e => { if (e.target === lb) closeLb(); });
+document.addEventListener('keydown', e => { if (!lb.classList.contains('show')) return; if (e.key==='Escape') closeLb(); if (e.key==='ArrowLeft') show(cur-1); if (e.key==='ArrowRight') show(cur+1); });
+let x0 = null; lb.addEventListener('touchstart', e => x0 = e.touches[0].clientX, {passive:true});
+lb.addEventListener('touchend', e => { if (x0===null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) show(cur + (dx<0?1:-1)); x0 = null; });
+
+/* --- RSVP --- */
+const f = $('form');
+const val = n => (f.querySelector(`input[name=${n}]:checked`)||{}).value;
+function save(){ store.set('aou-rsvp', JSON.stringify({n:$('fName').value,a:val('att'),m:$('fMsg').value})); }
+f.addEventListener('change', save); f.addEventListener('input', save);
+try { const s = JSON.parse(store.get('aou-rsvp')||'null'); if (s) { $('fName').value=s.n||''; $('fMsg').value=s.m||'';
+  if (s.a) { const r = f.querySelector(`input[name=att][value=${s.a}]`); if (r) r.checked = true; } } } catch(e) {}
+const FORM = W.rsvp.form;
+function link(){ const a = val('att');
+  const q = new URLSearchParams();
+  q.set('entry.' + FORM.name, $('fName').value.trim());
+  q.set('entry.' + FORM.attend, a === 'yes' ? 'Да, с радостью' : a === 'no' ? 'Нет, но будет скучать' : '');
+  q.set('entry.' + FORM.comment, $('fMsg').value.trim());
+  q.set('entry.' + FORM.invite, guest ? guest.to + ' (#' + code + ')' : 'Без личной ссылки');
+  $('send').href = FORM.url + '?' + q.toString(); }
+f.addEventListener('input', link); f.addEventListener('change', link); link();
+f.addEventListener('submit', e => e.preventDefault());
+$('send').addEventListener('click', e => {
+  const n = $('fName').value.trim(), a = val('att');
+  $('eName').textContent = n ? '' : 'Напишите, пожалуйста, имя';
+  $('eAtt').textContent = a ? '' : 'Выберите вариант ответа';
+  if (!n || !a) { e.preventDefault(); return (!n ? $('fName') : f.querySelector('input[name=att]')).focus(); }
+  link(); store.set('aou-sent','1');
+  setTimeout(() => { f.classList.add('hide'); $('done').classList.remove('hide'); $('done').focus(); }, 300); });
+$('edit').addEventListener('click', () => { $('done').classList.add('hide'); f.classList.remove('hide'); $('fName').focus(); });
+}
+</script>
+</body>
+</html>
